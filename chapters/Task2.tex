@@ -1,0 +1,259 @@
+\section{Mô hình hóa hệ thống}
+\subsection{Các Activity diagram cho actor Sinh viên}
+\subsubsection{Đăng nhập}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\linewidth]{graphics/Task2/Activity/đăng nhập.png}
+    \caption{Activity diagram Đăng nhập}
+    \label{fig:enter-label}
+\end{figure}
+
+Hệ thống hiển thị giao diện điển tên đăng nhập và mật khấu. Người dùng nhập tên đăng nhập và mật khẩu. Người dung bấm vào nút "Đăng nhập". Hệ thống xác thực đăng nhập thành công.
+
+\subsubsection{In tài liệu}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.6\linewidth]{graphics/Task2/Activity/in tài liệu.jpg}
+    \caption{Activity diagram In tài liệu}
+    \label{fig:enter-label}
+\end{figure}
+
+Sinh viên chọn máy in, hệ thống kiểm tra tình trạng các máy in và cho người dùng chọn máy in có sẵn. Sinh viên chọn file cần in thỏa điều kiện loại file hợp lệ sau đó file sẽ được tải lên hệ thống. Sinh viên thiết lập cấu hình in và thực hiện in tài liệu. Sinh viên cũng có thể tải file lên hệ thống và không in mà để cho lần sau in.
+
+\subsubsection{Quản lý số dư}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=.8\linewidth]{graphics/Task2/Activity/quản lý số dư.png}
+    \caption{Activity diagram Quản lý số dư}
+    \label{fig:enter-label}
+\end{figure}
+
+Nếu người dùng là sinh viên, hiển thị số dư giấy cho mỗi khổ giấy đang có. Nếu sinh viên ấn vào nút "Mua thêm giấy", hệ thống cho
+sinh viên chọn khổ giấy, hệ thống gửi hóa đơn đến hệ thống BKPay, sinh viên truy cập BKPay để thanh toán. Nếu người dùng
+là SPSO, hệ thống hiển thị danh sách tất cả sinh viên, sắp xếp theo mã số sinh viên, chọn vào một sinh viên sẽ hiển thị số dư cho mỗi khổ giấy của sinh viên đó.
+
+\newpage
+\subsection{Các Sequence diagram cho actor Sinh viên}
+\subsubsection{Đăng nhập}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{graphics/Task2/Sequence/BTLCNPM-Đăng nhập.drawio.png}
+    \caption{Sequence diagram Đăng nhập}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi người dùng nhấn nút "Đăng nhập", hệ thống sẽ hiển thị giao diện để người dùng nhập tên đăng nhập và mật khẩu. Sau khi nhập thông tin, người dùng nhấn nút "Đăng nhập". Hệ thống sẽ kiểm tra và xác thực thông tin đăng nhập. Nếu đăng nhập thành công, người dùng sẽ được truy cập vào hệ thống. Nếu có lỗi, chẳng hạn như không nhập hoặc nhập sai tên đăng nhập hoặc mật khẩu, hệ thống sẽ hiển thị thông báo lỗi và quay lại bước đầu tiên để người dùng nhập lại thông tin.
+
+\subsubsection{Chọn máy in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.4\linewidth]{graphics/Task2/Sequence/BTLCNPM-Chọn máy in.drawio.png}
+    \caption{Chọn máy in}
+    \label{fig:enter-label}
+\end{figure}
+
+Quá trình bắt đầu khi sinh viên chọn một máy in. Hệ thống sau đó kiểm tra trạng thái của các máy in. Nếu không có máy in khả dụng, hệ thống sẽ hiển thị thông báo lỗi. Ngược lại, nếu có máy in khả dụng, hệ thống sẽ hiển thị danh sách các máy in. Sinh viên sau đó chọn một máy in từ danh sách và hệ thống sẽ thông báo rằng việc chọn máy in đã thành công.
+
+\subsubsection{Tải lên file}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{graphics/Task2/Sequence/BTLCNPM-Tải file lên.drawio.png}
+    \caption{Sequence diagram Tải lên file}
+    \label{fig:enter-label}
+\end{figure}
+
+Sinh viên bắt đầu quá trình bằng cách nhấn nút "Tải lên file". Hệ thống hiển thị giao diện cho phép sinh viên chọn file từ máy tính. Sau khi sinh viên chọn file và nhấn nút "Chọn", hệ thống sẽ kiểm tra tính hợp lệ của file. Nếu file không hợp lệ, hệ thống sẽ hiển thị thông báo lỗi. Ngược lại, nếu file hợp lệ, hệ thống sẽ tiến hành lưu file và thông báo cho sinh viên về việc tải lên thành công.
+
+\subsubsection{In}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{graphics/Task2/Sequence/BTLCNPM-In.drawio.png}
+    \caption{Sequence diagram In}
+    \label{fig:enter-label}
+\end{figure}
+
+Sinh viên bắt đầu quá trình in bằng cách chọn file đã tải lên và nhấn nút "Chọn". Hệ thống sẽ hiển thị giao diện cài đặt in. Nếu sinh viên đã từng thực hiện thao tác in trước đây, hệ thống sẽ tự động hiển thị cấu hình in của lần in cuối cùng. Trong trường hợp sinh viên chưa từng in, hệ thống sẽ hiển thị các cấu hình mặc định bao gồm khổ giấy A4, in tất cả các trang, in 1 mặt và 1 bản. Sinh viên có thể điều chỉnh các thông số như khổ giấy, số mặt giấy, số bản in, và lựa chọn các trang cần in. Khi mọi thứ đã được thiết lập, sinh viên nhấn nút "In". Hệ thống sẽ ghi nhớ các tùy chọn in này cho những lần in sau và đồng thời gửi lệnh in đến máy in. Máy in thực hiện việc in theo yêu cầu, và hệ thống sẽ cung cấp thông báo về tiến trình in. Cuối cùng, hệ thống thông báo khi quá trình in hoàn tất.
+
+\subsubsection{Xem nhật ký in}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{graphics/Task2/Sequence/BTLCNPM-xem nhật ký in.drawio.png}
+    \caption{Sequence diagram Xem nhật ký in}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi người dùng nhấn nút "Xem nhật ký in", hệ thống sẽ kiểm tra quyền hạn của tài khoản. Nếu tài khoản thuộc về sinh viên, hệ thống sẽ hiển thị danh sách các lần in của sinh viên đó, sắp xếp theo thời gian gần nhất. Mỗi lần in sẽ hiển thị số lượng giấy đã sử dụng cho từng khổ giấy và thời gian in cụ thể. Nếu tài khoản thuộc về SPSO, hệ thống sẽ hiển thị danh sách tất cả các sinh viên, sắp xếp theo mã số sinh viên. SPSO có thể chọn một sinh viên cụ thể để xem các chi tiết nhật ký in tương tự như khi sinh viên tự xem. Sau khi hoàn tất, use-case kết thúc. Điều kiện cuối cùng là sinh viên có thể xem được nhật ký in của bản thân, còn SPSO có thể xem nhật ký in của sinh viên được chọn.
+
+\subsubsection{Quản lý số dư}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.55\linewidth]{graphics/Task2/Sequence/BTLCNPM-xem nhật ký in.drawio.png}
+    \caption{Sequence diagram Quản lý số dư}
+    \label{fig:enter-label}
+\end{figure}
+
+Sau khi người dùng nhấn vào "Quản lý số dư", hệ thống xử lý quyền hạn của tài khoản người dùng.
+
+Đối với sinh viên, hệ thống sẽ hiển thị số dư giấy cho mỗi loại khổ giấy có sẵn. Nếu sinh viên nhấn vào nút "Mua thêm giấy", giao diện mua giấy sẽ xuất hiện. Sinh viên chọn khổ giấy, sau đó nhấn "Mua giấy". Hệ thống sẽ gửi hóa đơn đến hệ thống BKPay, và sinh viên sẽ thực hiện thanh toán qua BKPay. Sau khi giao dịch được xác nhận, hệ thống quay lại hiển thị số dư giấy và quá trình có thể lặp lại. Use-case này kết thúc tại đây nếu không có thêm thao tác.
+
+Nếu người dùng là SPSO, hệ thống sẽ hiển thị danh sách tất cả các sinh viên, sắp xếp theo mã số sinh viên. Khi người dùng chọn một sinh viên cụ thể, hệ thống sẽ hiển thị các mục thông tin của sinh viên.
+
+\newpage
+\subsection{Class diagram}
+\subsubsection{Class diagram tổng quát}
+\begin{figure}[H]
+    \centering
+    \includegraphics[angle=-90, width=0.73\textwidth]{graphics/Task2/Class/class_diagram-Page-5.drawio.png}
+    \caption{Class diagram hệ thống SSPS}
+    \label{fig:enter-label}
+\end{figure}
+
+Ở bước thiết kế ý niệm (chưa có cấu trúc Back-end, Front-end hay hệ cơ sở dữ liệu cụ thể), hệ thống SSPS có thể dược miêu tả bằng class diagram trên.
+
+\subsubsection{Các class Entity}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Class/class_diagram-Page-4.drawio.png}
+    \caption{Các class Entity trên class diagram}
+    \label{fig:enter-label}
+\end{figure}
+
+Các class Entity xác định những đối tượng, thành phần của hệ thống. Mỗi Entity sẽ chứa các trường dữ liệu cần thiết để lưu trữ thông tin, kèm với các hàm tính toán, thay đổi thông tin. Các class đáng chú ý:
+\begin{enumerate}
+    \item \textbf{User}: Chứa các thông tin về tài khoản người sử dụng như ID, tên, email và mật khẩu đã được mã hóa bằng thuật toán băm.
+    \item \textbf{Student}: Thừa kế từ User, chứa thông tin thêm của riêng sinh viên là danh sách số lượng của mỗi loại giấy sinh viên đó đang có "paperBalance". Student có các hàm để cập nhật số dư giấy của riêng mỗi instance theo cài đặt được quy định ở class Configuration. Ngoài ra còn có các hàm "GetPrintHistory" và "CreateNewPrint" để giúp quá trình tạo yêu cầu in mới cho một sinh viên cụ thể được thuận tiện hơn.
+    \item \textbf{SPSO}: Thừa kế từ User, là class miêu tả hoạt động của SPSO. Có hàm ConfigSystem để một SPSO cụ thể tác động lên cấu hình hiện tại của hệ thống.
+    \item \textbf{PrintHistory}: Lưu trữ các thông tin cần thiết cho việc in, sinh viên thực hiện, máy in đã sử dụng, thời gian bắt đầu/kết thúc,... Có trường "printStatus" để cập nhật và theo dõi trạng thái lệnh in. Có hàm "ConfỉmPrinting" để tiến hành gửi lệnh in đến máy in đã chỉ định. Nhiều instance PrintHistory ứng với một sinh viên, đóng vai trò như lịch sử in của sinh viên đó. Tương tự, nhiều instance PrintHistory cũng là lịch sử sử dụng của một máy in nào đó.
+    \item \textbf{Printer}: Chứa các thông tin mô tả một máy in cụ thể, vị trí đặt máy in (có thể có nhiều máy in tại cùng một vị trí), và các loại giấy có thể sử dụng. Trong quá trình hoạt động, trạng thái của máy in thực tế sẽ được đồng bộ với instance mô tả nó trên hệ thống.
+    \item \textbf{File}: Miêu tả một file được lưu trên đám mây của hệ thống, có thông tin về sinh viên tải lên, tên file, loại file, ngày giờ tải lên, và đường dẫn đến file đó trên đám mây. Khi hệ thống hoạt động, mỗi sinh viên sẽ được cấp một lượng bộ nhớ cố định để lưu trữ file.
+    \item \textbf{Configuration}: Miêu tả cấu hình của hệ thống như ngày cấp giấy hằng tháng cho sinh viên, số lượng mỗi loại giấy mà sinh viên sẽ được cấp, và các loại file được phép tải lên hệ thống. Các cài đặt này đều có thể được SPSO chỉnh sửa. Chỉ có duy nhất một instance của class được tồn tại trong 1 thời điểm, và các trường dữ liệu của nó sẽ được truy cập tại mọi nơi cần thiết để vận hành (Singleton).
+    \item  \textbf{Order}: Miêu tả một đơn hàng của sinh viên khi mua thêm giấy, gồm danh sách các loại giấy và số lượng từng loại, trạng thái để xác định đơn hàng chưa thanh toán (còn ở giỏ hàng) và đã thanh toán. Khi đến đợt cấp giấy, hệ thống sẽ tạo một đơn hàng có tổng tiền bằng 0, chứa danh sách và số lượng giấy như quy định trong Configuration cho mỗi sinh viên và không cần thanh toán. Số giấy của đơn hàng sau khi được thanh toán sẽ được cộng vào số dư của sinh viên.
+\end{enumerate}
+
+Khi hiện thực, các class Enity đều có các hàm getter, setter để truy xuất các trường dữ liệu cần thiết.
+
+\subsubsection{Các class Manager}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.73\textwidth]{graphics/Task2/Class/class_diagram-Page-6.drawio.png}
+    \caption{Các class Manager trên class diagram}
+    \label{fig:enter-label}
+\end{figure}
+
+Các class này sẽ đóng vai trò tạm thay thế cho hệ cơ sở dữ liệu và các class trung gian (ví dụ như Data Access Object), đảm nhiệm việc tạo, truy xuất, sửa, xóa các instance của các class Entity, đồng thời cũng cung cấp các tính năng truy vấn. Các tính năng trên giao diện của hệ thống sẽ tác động đến một instance của Entity thông qua các hàm của Manager tương ứng với nó. Các Manager đều được hiện thực với design pattern Singleton. Mỗi Manager đều có một danh sách chứa tham chiếu đến các instance của Entity nó quản lý, riêng UserManager chứa danh sách tham chiếu tới instance Student hoặc SPSO thông qua tính đa hình.
+
+\subsubsection{Các Struct, Enum hỗ trợ}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.73\textwidth]{graphics/Task2/Class/class_diagram-Page-7.drawio.png}
+    \caption{Các Struct, Enum hỗ trợ}
+    \label{fig:enter-label}
+\end{figure}
+
+\newpage
+\subsection{Hiện thực MVP1 bằng Figma}
+
+\subsubsection{Giao diện Đăng nhập}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Login.png}
+    \caption{Giao diện Đăng nhập}
+    \label{fig:enter-label}
+\end{figure}
+
+Hệ thống mô phỏng lại trang đăng nhập của \textit{HCMUT\_SSO}. Khi ấn vào tính năng \textit{SSPS} trên danh sách các tính năng sử dụng chung hệ thống đăng nhập \textit{HCMUT\_SSO}, người dùng được đưa tới trang đăng nhập nếu chưa đăng nhập, ngược lại được đưa đến giao diện \textit{Dashboard}.
+
+\subsubsection{Giao diện Dashboard}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Dashboard.png}
+    \caption{Giao diện Dashboard}
+    \label{fig:enter-label}
+\end{figure}
+
+Giao diện chính của hệ thống. Ở hệ thống hoàn thiện, người dùng có thể xem các thống kê về việc sử dụng dịch vụ như số lần in trong tháng, biểu đồ đường thể hiện sự tăng giảm số lần sử dụng so với tháng trước,... Có thể quay lại giao diện này từ bất cứ đâu nếu đang không có tác vụ chưa hoàn thành, bằng cách ấn vào tên người dùng ở thanh điều hướng bên trái.
+
+\subsubsection{Giao diện In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Trang In.png}
+    \caption{Giao diện In}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi nhấn vào nút \textit{In} ở thanh điều hướng, người dùng được đưa đến giao diện này. Ở đây, người dùng được phép chọn một máy in bằng cách chọn lần lượt bốn trường dữ liệu về vị trí và tên của máy in. Sau đó, người dùng có thể chọn một file ở bảng phía dưới để in bằng cách ấn vào nút \textit{Chọn in} tương ứng của file đó. Nếu chưa có file, người dùng có thể chọn \textit{Upload} để tải lên file. Nếu máy in được chọn không thể in được loại file này, hoặc file tải lên có định dạng không được cho phép,... thì thông báo lỗi sẽ được hiển thị ở góc phải phía trên màn hình.
+
+\subsubsection{Giao diện Tùy chọn in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Tính năng_ Chọn in.png}
+    \caption{Giao diện Tùy chọn in}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi ấn Chọn in ở giao diện In, người dùng được đưa đến giao diện \textit{Tùy chọn in}. Ở đây, người dùng sẽ chọn các thông số cho bản in. Sau khi chọn xong có thể ấn \textit{Gửi yêu cầu in} để hệ thống tiếp nhận và vận hành máy in. Ấn vào nút chéo đỏ bên phải phía trên màn hình để quay lại giao diện \textit{In} và hủy yêu cầu in.
+
+\subsubsection{Giao diện Nhật ký in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Trang Nhật ký in.png}
+    \caption{Giao diện Nhật ký in}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi ấn chọn Nhật ký in ở thanh điều hướng, người dùng được đưa đến giao diện \textit{Nhật ký in}. Các yêu cầu in sau khi được gửi sẽ hiển thị ở đây, giúp người dùng theo dõi tiến độ in. Các yêu cầu in đang ở trạng thái \textit{Chờ in (QUEUED)} có thể được nguời dùng hủy. Người dùng có thể xem các thông tin chi tiết của một lần in bằng cách ấn vào nút Chi tiết trên dòng của lần in đó.
+
+\subsubsection{Giao diện Chi tiết nhật ký in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Tính năng_ Chi tiết nhật ký in.png}
+    \caption{Giao diện Chi tiết nhật ký in}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi ấn vào nút \textit{Chi tiết} ứng với một yêu cầu in ở giao diện \textit{Nhật ký in}, người dùng được đưa đến giao diện \textit{Chi tiết nhật ký in} của yêu cầu in đó. Giao diện này hiển thị đầy đủ các thông tin mà người dùng đã cung cấp khi gửi yêu cầu in, kèm với thông tin về trạng thái và ngày giờ gửi yêu cầu. Có thể ấn vào nút chéo đỏ ở góc để quay lại giao diện \textit{Nhật ký in}.
+
+\subsubsection{Giao diện Quản lý số dư}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Trang quản lý số dư.png}
+    \caption{Giao diện Quản lý số dư}
+    \label{fig:Balance1}
+\end{figure}
+
+Ta chuyển sang giao diện \textit{Quản lý số dư} bằng cách bấm vào tab \textit{Quản lý số dư} trên thanh task bar bên trái. Tại đây, hai thông tin chính sẽ được hiển thị là \textit{Số dư giấy in} và \textit{Giỏ hàng}.
+
+Bảng \textit{Số dư giấy in} cho biết số tờ giấy đang có ở mỗi loại giấy, mức giá mỗi loại và tùy chọn mua thêm giấy. Khi bấm vào nút \textit{Mua thêm}, một pop-up sẽ hiện ra bên phải như Hình 22, cho phép người dùng chọn số lượng. Sau khi nhấn \textit{Thêm vào giỏ}, dòng chứa thông tin về loại giấy và số tờ sẽ được thêm vào bảng \textit{Giỏ hàng} cùng với tổng số tiền cần thanh toán. Người dùng có thể xóa loại giấy khỏi giỏ hàng nếu không có nhu cầu mua nữa.
+
+Khi đã chọn xong các loại giấy cần mua, người dùng ấn vào nút Thanh toán thì đơn hàng sẽ chuyển sang trạng thái \textit{Chờ thanh toán} và được lưu ở \textit{Lịch sử mua}. Lúc này hệ thống sẽ gửi hóa đơn chứa tổng số tiền của đơn hàng đến hệ thống thanh toán bên ngoài (BKPay). Hệ thống sẽ tự động cập nhật trạng thái của đơn hàng sang \textit{Thành công} khi người dùng hoàn tất thanh toán ở dịch vụ thanh toán.
+
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Trang Quản lý số dư_ pop-up mua thêm giấy.png}
+    \caption{Giao diện Quản lý số dư - pop-up mua thêm giấy}
+    \label{fig:Balance2}
+\end{figure}
+
+\subsubsection{Tính năng Lịch sử mua}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{graphics/Task2/Figma/Tính năng_ Lịch sử mua.png}
+    \caption{Giao diện Lịch sử mua}
+    \label{fig:Balance2}
+\end{figure}
+
+Giao diện này hiển thị các hóa đơn đã thanh toán và cho phép xem lại chi tiết các thông tin của lần mua đó bằng cách bấm vào nút \textit{Chi tiết}. Khi ấn vào nút \textit{Chi tiết}, bên phải màn hình sẽ hiển thị các thông tin đầy đủ của đơn hàng như ở \textit{Giỏ hàng}, kèm theo thông tin về \textit{ID} của đơn và \textit{ngày mua}. Có thể ấn vào nút chéo ở góc phải phía trên màn hình để quay lại giao diện \textit{Quản lý số dư}
+
+\textbf{Liên kết truy cập Figma}: \url{https://www.figma.com/design/vXLiVcbMlWLXuKVVzFSKmP/CNPM-Project?node-id=39-1393&t=aluMJakFR4QRDXPZ-1}

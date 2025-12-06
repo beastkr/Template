@@ -1,0 +1,452 @@
+\section{Thu thập yêu cầu}
+\subsection{Mô tả đề tài}\
+
+Tại các trường đại học, nhu cầu in ấn tài liệu học tập, sách vở của sinh viên luôn rất lớn, bao gồm bài tập, báo cáo, tài liệu dự án và luận văn, đặc biệt vào những thời điểm ôn tập và thi cử. Tuy nhiên, các hệ thống in ấn truyền thống thường mất nhiều thời gian, nhân lực vận hành thường ít dẫn đến sự chậm trễ và chất lượng dịch vụ không đồng đều. Dịch vụ in ấn thông minh cho sinh viên trường Đại học Bách Khoa (HCMUT-SSPS) được xây dựng nhằm mục đích hiện đại hóa quy trình này bằng cách cung cấp một giải pháp tự động, thân thiện với người dùng và hiệu quả hơn, được thiết kế phù hợp với nhu cầu của sinh viên.
+
+Các đối tượng chính bao gồm sinh viên và người quản lý hệ thống. Do đó, hệ thống SSPS được đề xuất với các tính năng như cho phép sinh viên gửi tệp lên hệ thống, lựa chọn các tùy chọn in ấn tùy theo mong muốn và nhận kết quả in tại các trạm máy in được đặt ở nhiều vị trí trong khuôn viên trường. Điều này giúp sinh viên không cần phải di chuyển quá xa hay mất thời gian xếp hàng chờ đợi, sinh viên cũng có thể theo dõi lịch sử in ấn của mình, việc tự động hóa các quy trình này sẽ giúp giảm bớt chi phí thuê nhân lực vận hành các máy in, từ đó tiết kiệm chi phí in ấn cho sinh viên. Ngoài các lợi ích trên, sinh viên còn được hệ thống cấp một lượng giấy in miễn phí mỗi học kỳ nhằm hỗ trợ giảm thiểu chi phí trong quá trình học tập.
+
+Mặt khác, người quản lý dịch vụ cũng cần nắm được tình trạng hoạt động của các máy in để linh hoạt đáp ứng nhu cầu in ấn khác nhau ở từng khu vực, đặc biệt vào các dịp cao điểm. Tính năng quản lý máy sẽ rất hữu ích, cho phép bật/tắt máy in từ xa, cũng như thêm, xóa hoặc chỉnh sửa thông tin tùy chọn của máy in trên hệ thống.\\
+
+\subsection{Functional requirement và Non-functional requirement}
+\subsubsection{Functional requirement}
+\textbf{Sinh viên}
+\begin{itemize}
+    \item Sinh viên được chọn máy in.
+    \item  Sinh viên có thể tải file lên máy in với những định dạng file được cho phép.
+    \item Sinh viên được chỉ định (chọn) những tính năng trong quá trình in bao gồm: chọn trang in, chọn in 1 (hoặc 2) mặt, kích thước (khổ) trang, số bản in,...
+    \item Sinh viên có thể xem nhật ký in của mình trong một khoảng thời gian nhất định cùng với bản tóm tắt số trang đã in cho mỗi khổ trang.
+    \item Sinh viên có thể mua thêm trang giấy thông qua hệ thống thanh toán online (VD: BKPay) và chỉ cho phép in số trang giấy đó nếu số dư tài khoản của sinh viên đủ để mua số trang mà sinh viên cần.
+\end{itemize}
+    
+\textbf{Quản lý hệ thống (SPSO)}
+\begin{itemize}
+    \item SPSO có thể xem lịch sử in ấn của tất cả sinh viên cho khoảng thời gian cụ thể.
+    \item SPSO có thể xem lịch sử in ấn của tất cả các máy in.
+    \item SPSO có thể thực hiện các thao tác CRUD, bật/tắt cho các máy in.
+    \item SPSO có thể thay đổi danh sách các loại tệp tin được phép in trên hệ thống.
+    \item SPSO có thể thay đổi số lượng giấy mặc định mà sinh viên được cấp mỗi học kỳ.
+    \item SPSO có thể thay đổi ngày hệ thống sẽ cấp số lượng giấy in mặc định cho sinh viên.
+    \item SPSO có thể xem báo cáo sử dụng máy in, bao gồm số lượng trang in và chi tiết các bản in.
+\end{itemize}
+\subsubsection{Non-functional requirement}
+\begin{itemize}
+    \item Bảo mật: Hệ thống phải xác thực SPSO thông qua dịch vụ HCMUT\_SSO để đảm bảo tính an toàn trong việc truy cập các chức năng quản lý.
+    \item Dễ sử dụng: Giao diện quản trị cho SPSO phải trực quan và dễ sử dụng để SPSO có thể quản lý máy in và cấu hình một cách nhanh chóng.
+    \item Hiệu năng: Hệ thống phải có khả năng hiển thị lịch sử in ấn và báo cáo nhanh chóng, chịu được lượng lớn người dùng.
+    \item Khả năng mở rộng: Hệ thống phải có khả năng xử lý việc thêm máy in và thay đổi cấu hình mà không làm ảnh hưởng đến hiệu suất.
+\end{itemize}
+\subsection{Biểu đồ và đặc tả Use-case}
+\subsubsection{Biểu đồ Use-case}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/CNPM_1.3.drawio.png}
+    \caption{Biểu đồ Use-case}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{Đặt tả Use-case chung}
+
+\begin{usecase}{Đăng nhập}
+    \addrow{Use-case ID}{C.01}
+    \addrow{Tổng quan}{Người dùng đăng nhập vào hệ thống, thông qua trang đăng nhập HCMUT\_SSO}
+    \addcondition{Actor}{
+        \item Sinh viên
+        \item SPSO
+    }
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SPSS đang hoạt động
+        \item Hệ thống HCMUT\_SSO đang hoạt động
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn vào nút "Đăng nhập"}
+    \addmulrow{Các bước}{
+        \item Hệ thống chuyển tiếp người dùng đến giao diện đăng nhập của HCMUT\_SSO.
+        \item Hệ thống HCMUT\_SSO hiển thị giao diện điền tên đăng nhập và mật khẩu.
+        \item Người dùng nhập tên đăng nhập và mật khẩu.
+        \item \label{C.01_ex1} Người dùng bấm vào nút "Đăng nhập".
+        \item Hệ thống HCMUT\_SSO xác thực đăng nhập thành công.
+        \item Hệ thống HCMUT\_SSO chuyển tiếp người dùng về trang chính của hệ thống SSPS.
+    }
+    \addrow{Hậu điều kiện}{Người dùng đăng nhập vào hệ thống thành công}
+    \addexception{Xử lý ngoại lệ}{
+        \item Bước \ref{C.01_ex1} - Người dùng không nhập tên đăng nhập hoặc mật khẩu, hoặc nhập sai, thì hiển thị thông báo đăng nhập không thành công. Use-case trở lại bước 1.
+    }
+\end{usecase}
+
+\begin{usecase}{Xem nhật ký in}
+    \addrow{Use-case ID}{C.02}
+    \addrow{Tổng quan}{Người dùng xem lịch sử in dựa trên quyền hạn tài khoản}
+    \addcondition{Actor}{
+        \item Sinh viên
+        \item SPSO
+    }
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động
+        \item Người dùng đã đăng nhập
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn vào nút "Xem nhật ký in"}
+    \addmulrow{Các bước}{
+        \item Hệ thống xử lý quyền hạn của tài khoản người dùng.
+        \item Use-case tiếp tục ở bước \ref{C.02_entry1} nếu tài khoản người dùng là sinh viên, ở bước \ref{C.02_entry2} nếu là SPSO.
+        \item \label{C.02_entry1} Nếu người dùng là sinh viên:
+        \begin{enumerate}
+            \item Hiển thị danh sách các lần in sắp xếp theo thời gian gần nhất.
+            \item Trong mỗi lần in, hiển thị số giấy của từng khổ giấy đã sử dụng.
+            \item Trong mỗi lần in, hiển thị ngày giờ in.
+            \item Use-case kết thúc.
+        \end{enumerate}
+        \item \label{C.02_entry2} Nếu người dùng là SPSO:
+        \begin{enumerate}
+            \item Hiển thị danh sách tất cả sinh viên, sắp xếp theo mã số sinh viên.
+            \item Người dùng ấn vào một sinh viên.
+            \item Hiển thị các mục của sinh viên như ở bước \ref{C.02_entry1}.
+            \item Use-case kết thúc.
+        \end{enumerate}
+    }
+    \addcondition{Hậu điều kiện}{
+        \item Nếu người dùng là sinh viên: xem được nhật ký in của bản thân. 
+        \item Nếu người dùng là SPSO: xem được nhật ký in của một sinh viên được chọn.
+    }
+    \addrow{Xử lý ngoại lệ}{Không}
+\end{usecase}
+
+\begin{usecase}{Quản lý số dư}
+    \addrow{Use-case ID}{C.03}
+    \addrow{Tổng quan}{Người dùng xem và thao tác với số dư giấy in}
+    \addcondition{Actor}{
+        \item Sinh viên.
+        \item SPSO.
+    }
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động.
+        \item Người dùng đã đăng nhập.
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn vào nút "Quản lý số dư"}
+    \addmulrow{Các bước}{
+        \item Hệ thống xử lý quyền hạn của tài khoản người dùng.
+        \item \label{C.03_entry4} Use-case tiếp tục ở bước \ref{C.03_entry1} nếu tài khoản người dùng là sinh viên, ở bước \ref{C.03_entry2} nếu là SPSO.
+        \item \label{C.03_entry1} Nếu người dùng là sinh viên:
+        \begin{enumerate}
+            \item \label{C.03_entry3} Hiển thị số dư giấy cho mỗi khổ giấy đang có.
+            \item Nếu người dùng ấn vào nút "Mua thêm giấy":
+            \begin{enumerate}
+                \item Hiển thị giao diện mua thêm giấy.
+                \item Người dùng chọn khổ giấy.
+                \item Người dùng ấn nút "Mua giấy".
+                \item Hệ thống gửi hóa đơn đến hệ thống BKPay.
+                \item Người dùng truy cập BKPay để thanh toán.
+                \item \label{C.03_ex1} Hệ thống xác nhận giao dịch, Use-case trở về bước \ref{C.03_entry3}.
+            \end{enumerate}
+            \item Use-case kết thúc.
+        \end{enumerate}
+        \item \label{C.03_entry2} Nếu người dùng là SPSO:
+        \begin{enumerate}
+            \item Hiển thị danh sách tất cả sinh viên, sắp xếp theo mã số sinh viên.
+            \item Người dùng ấn vào một sinh viên.
+            \item Hiển thị các mục của sinh viên như ở bước \ref{C.03_entry1}.
+            \item Use-case kết thúc.
+        \end{enumerate}
+    }
+    \addcondition{Hậu điều kiện}{
+        \item Nếu người dùng là sinh viên:
+        \begin{itemize}
+            \item Xem được số dư giấy của bản thân.
+            \item Có thể chọn mua thêm giấy.
+        \end{itemize}
+        \item Nếu người dùng là SPSO: xem được số dư giấy của một sinh viên được chọn.
+    }
+    \addexception{Xử lý ngoại lệ}{
+        \item Bước \ref{C.03_ex1} - Số dư tài khoản sử dụng để thanh toán không đủ:
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo.
+            \item Người dùng chọn hủy giao dịch.
+            \item Use-case trở lại bước \ref{C.03_entry4}.
+        \end{enumerate}
+        
+    }
+\end{usecase}
+
+\subsubsection{Đặt tả Use-case cho actor sinh viên}
+
+\begin{usecase}{Chọn máy in}
+    \addrow{Use-case ID}{ST.01}
+    \addrow{Tổng quan}{Sinh viên lựa chọn máy in trước khi in.}
+    \addrow{Actor}{Sinh viên.}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động.
+        \item Sinh viên đã đăng nhập.
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn vào nút "Chọn máy in".}
+    \addmulrow{Các bước}{
+        \item Hệ thống kiểm tra trạng thái tất cả các máy in.
+        \item Hệ thống hiển thị danh sách chỉ những máy in có sẵn (không bị tắt hoặc hỏng).
+        \item \label{ST.01_Choice}Sinh viên ấn chọn một máy in.
+        \item \label{ST.01_Notif} Hệ thống thông báo chọn thành công và ghi nhớ máy in đã chọn cho các lần in tiếp theo.
+    }
+    \addcondition{Hậu điều kiện}{
+        \item Sinh viên chọn được một máy in.
+        \item Hệ thống ghi nhớ máy in được sinh viên chọn.
+    }
+    \addexception{Xử lý ngoại lệ}{
+        \item Bước \ref{ST.01_Notif} - Nếu máy in được chọn chuyển sang trạng thái hỏng hay bị SPSO tắt trong lúc sinh viên đang thao tác:
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo không thể chọn máy in.
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case trở lại bước \ref{ST.01_Choice}.
+        \end{enumerate}
+        
+    }
+\end{usecase}
+
+\begin{usecase}{Tải file lên hệ thống}
+    \addrow{Use-case ID}{ST.02}
+    \addrow{Tổng quan}{Sinh viên tải file cần in lên hệ thống trước khi thực hiện thao tác in.}
+    \addrow{Actor}{Sinh viên.}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động.
+        \item Sinh viên đã đăng nhập.
+    }
+    \addrow{Điều kiện kích hoạt}{Sinh viên ấn vào nút "Tải lên file".}
+    \addmulrow{Các bước}{
+        \item Hệ thống hiển thị giao diện chọn file từ máy sinh viên.
+        \item \label{ST.02_FileChoice} Sinh viên chọn file và ấn Chọn.
+        \item \label{ST.02_Valid} Hệ thống kiểm tra loại file hợp lệ.
+        \item \label{ST.02_Save} Hệ thống lưu file.
+    }
+    \addcondition{Hậu điều kiện}{
+        \item File sinh viên chọn được tải lên hệ thống.
+        \item Hệ thống lưu trữ file thành công.
+    }
+    \addexception{Xử lý ngoại lệ}{
+        \item Bước \ref{ST.02_Valid} - Nếu file được chọn không thuộc một trong các định dạng đã được SPSO chỉ định:
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo lỗi "Sai định dạng file".
+            \item Hệ thống hiển thị danh sách các loại file được phép tải lên.
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case trở lại bước \ref{ST.02_FileChoice}.
+        \end{enumerate}
+        \item Bước \ref{ST.02_Save} - Hệ thống không thể lưu trữ file do các lỗi hệ thống như thiếu bộ nhớ, hoặc đường truyền không ổn định gây lỗi file tải lên không nguyên vẹn:
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo lỗi "Không thể tải lên file, vui lòng thử lại sau".
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case kết thúc.
+        \end{enumerate}
+    }
+\end{usecase}
+
+\begin{usecase}{In}
+    \addrow{Use-case ID}{ST.03}
+    \addrow{Tổng quan}{Sinh viên chọn một file đã tải lên và gửi lệnh in tới máy in đã chọn.}
+    \addrow{Actor}{Sinh viên.}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động.
+        \item Sinh viên đã đăng nhập.
+        \item Sinh viên đã chọn một máy in ở Use-case ST.01
+    }
+    \addrow{Điều kiện kích hoạt}{Sinh viên ấn vào nút "In".}
+    \addmulrow{Các bước}{
+        \item Hệ thống hiển thị danh sách các file sinh viên đã tải lên.
+        \item Sinh viên chọn file và ấn Chọn.
+        \item \label{ST.03_Config} Hệ thống hiển thị giao diện cấu hình in:
+        \begin{itemize}
+            \item Nếu sinh viên đã từng in trước đây, hiển thị cấu hình in của lần cuối cùng.
+            \item Nếu sinh viên chưa từng in, hiển thị cấu hình mặc định (khổ giấy A4, in tất cả trang, in 1 mặt, 1 bản in).
+        \end{itemize}
+        \item Sinh viên chọn khổ giấy.
+        \item Sinh viên chỉ định các trang cần in (danh sách các trang rời rạc hoặc tất cả trang,...).
+        \item Sinh viên chọn số mặt giấy in.
+        \item Sinh viên chọn số bản in.
+        \item \label{ST.03_Print} Sinh viên ấn nút "In".
+        \item Hệ thống ghi nhớ cấu hình vào cấu hình gần nhất cho các lần in sau.
+        \item \label{ST.03_Send} Hệ thống gửi lệnh in và các cấu hình liên quan đến máy in đã chọn.
+        \item \label{ST.03_Printer} Máy in tiến hành in.
+        \item Hệ thống hiển thị tình trạng in.
+        \item Hệ thống thông báo khi in xong.
+    }
+    \addcondition{Hậu điều kiện}{
+        \item File sinh viên chọn được in theo cấu hình thành công.
+    }
+    \addexception{Xử lý ngoại lệ}{
+        \item Bước \ref{ST.03_Print} - Nếu sinh viện nhập thiếu, hoặc nhập sai định dạng các trường của cấu hình:
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo lỗi "Cấu hình in sai".
+            \item Hệ thống liệt kê các trường cấu hình bị lỗi.
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case trở lại bước \ref{ST.03_Config}
+        \end{enumerate}
+        \item Bước \ref{ST.03_Send} - Nếu hệ thống không thể gửi lệnh in đến máy in do lỗi kết nối, hay máy in thay đổi trạng thái (tắt/hỏng):
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo lỗi "Không thể gửi lệnh in, vui lòng báo cáo với Quản trị viên hoạc thử lại sau".
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case trở lại bước \ref{ST.03_Config}
+        \end{enumerate}
+        \item Bước \ref{ST.03_Printer} - Máy in xảy ra sự cố trong quá trình in (thiếu giấy, kẹt giấy, hết mực,...):
+        \begin{enumerate}
+            \item Hệ thống hiển thị thông báo lỗi "Không thể thực hiện in".
+            \item Hệ thống hiển thị thông báo lỗi cụ thể được trả về từ máy in.
+            \item Hệ thống tạo một báo cáo lỗi, gửi đến SPSO, gồm các thông tin:
+            \begin{itemize}
+                \item Ngày giờ xảy ra lỗi.
+                \item Thông báo lỗi cụ thể được trả về từ máy in.
+                \item File đang in.
+                \item Số trang đã in.
+            \end{itemize}
+            \item Sinh viên chọn hủy thao tác.
+            \item Use-case trở lại bước \ref{ST.03_Config}
+        \end{enumerate}
+    }
+\end{usecase}
+
+\subsubsection{Đặt tả Use-case cho actor SPSO}
+
+%% Quản lý máy in
+\begin{usecase}{Quản lý máy in}
+    \addrow{Use-case ID}{SO.01}
+    \addrow{Tổng quan}{Cho phép người dùng thực hiện các tác vụ CRUD/Bật/Tắt máy in}
+    \addrow{Actor}{SPSO}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động
+        \item Người dùng đã đăng nhập
+        \item Tài khoản đã được phân quyền
+    }
+    \addrow{Điều kiện kích hoạt}{ Người dùng bấm vào nút "Quản lý máy in" ở trang chủ}
+    \addmulrow{Các bước}{
+        \item SPSO nhấn vào nút "Quản lý máy in" tại trang chủ
+        \item \label{step_2}Hệ thống hiển thị các máy in đang được quản lý
+        \item \label{opt} Use-case tiếp tục ở bước \ref{on_off} nếu người dùng muốn bật/tắt máy in, ở bước \ref{CRUD} nếu muốn thêm/xóa/xem thông máy in.
+        \item \label{on_off} Nếu người dùng muốn bật tắt máy in
+            \begin{enumerate}
+                \item Người dụng chọn máy in
+                \item Người dùng ấn vào nút "Bật/Tắt"
+                \item Hệ thống xác nhận thành công, Use-case trở về bước \ref{step_2}
+                \item Use-case kết thúc
+            \end{enumerate}
+        \item \label{CRUD} Nếu người dùng muốn thêm/xóa/xem máy in
+            \begin{enumerate}
+                \item Nếu người dùng muốn thêm máy in
+                    \begin{enumerate}
+                        \item \label{add} Người dùng ấn nút "Thêm" 
+                        \item Hiển thị danh sách máy in đang được kết nối nhưng chưa có trên hệ thống
+                        \item Người dùng chọn một hoặc nhiều máy in muốn thêm
+                        \item Người dùng ấn vào nút "Thêm"
+                        \item Hiển thị thông báo thành công, Use-case trở về bước \ref{CRUD}
+                        \item Use-case kết thúc
+                    \end{enumerate}
+                \item Nếu người dùng muốn xem/xóa máy in
+                    \begin{enumerate}
+                        \item Người dụng chọn máy in
+                        \item \label{Infor_printer} Hiển thị thông tin máy in
+                        \begin{enumerate}
+                        \item Nếu người dùng chỉ xem bấm OK use-case trở về bước \ref{CRUD}
+                        \item \label{Delete}Nếu người dùng muốn xóa bấm Xóa use-case trở về bước \ref{CRUD}
+                        \end{enumerate}
+                        \item Use-case kết thúc
+                    \end{enumerate}
+            \end{enumerate}
+        }
+    \addmulrow{Hậu điều kiện}{
+    \item Nếu người dùng chọn thêm máy in
+    \begin{itemize}
+        \item Tại giao diện \ref{step_2} hiển thị máy in vừa được thêm vào
+    \end{itemize}
+    \item Nếu người dùng chọn xem máy in
+    \begin{itemize}
+        \item Quay lại giao diện \ref{step_2} sau khi xem xong
+    \end{itemize}
+    \item Nếu người dùng chọn xóa máy in
+    \begin{itemize}
+        \item Tại giao diện \ref{step_2} không hiển thị máy in vừa bị xóa
+    \end{itemize}
+    }
+    \addexception{Xử lý ngoại lệ}{
+        \item Tại bước \ref{add} số lượng máy in đã đầy
+        \begin{itemize}
+            \item Hệ thống hiển thị thông báo
+            \item Use-case trở lại bước \ref{step_2}
+        \end{itemize}
+        \item Tại bước \ref{Delete} máy in đang in tài liệu
+        \begin{itemize}
+            \item Hệ thống hiển thị thông báo
+            \item Use-case trở lại bước \ref{Infor_printer}
+        \end{itemize}
+    }
+\end{usecase}
+
+%% Cấu hình máy in
+\begin{usecase}{Cấu hình hệ thống}
+    \addrow{Use-case ID}{SO.02}
+    \addrow{Tổng quan}{Cho phép người dùng cấu hình hệ thống}
+    \addrow{Actor}{SPSO}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động
+        \item Người dùng đã đăng nhập
+        \item Tài khoản đã được phân quyền
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn vào nút "Cấu hình" ở trang chủ}
+    \addmulrow{Các bước}{
+        \item Người dùng ấn vào nút "Cấu hình"
+        \item Hệ thống hiển thị 2 nút "Phát giấy định kỳ" và "Cấu hình"
+        \item Nếu người dùng chon Phát giấy định kỳ Use-case tiếp tục ở bước \ref{Phat_giay}. Nếu người dùng chọn Cấu hình Usecase tiếp tục ở bước \ref{config}
+        \item \label{Phat_giay} Nếu người dùng chọn Phát giấy định kỳ
+            \begin{enumerate}
+                \item Hiển thị bảng thông tin phát giấy
+                \item \label{page_quantity} Người dùng nhập số lượng giấy
+                \item Người dùng chọn ngày phát
+                \item Người dùng bấm OK
+                \item Hệ thống thông báo "Thành công" và quay về Trang chủ
+                \item Use-case kết thúc
+            \end{enumerate}
+        \item \label{config} Nếu người dùng chọn cấu hình
+            \begin{enumerate}
+                \item Hiển thị bảng cấu hình
+                \item \label{choose_file} Người dùng chọn loại file được phép Upload lên hệ thống
+                \item Người dùng bấm OK
+                \item Hệ thống thông báo "Thành công" và quay về Trang chủ
+                \item Use-case kết thúc
+            \end{enumerate}
+        }
+    \addrow{Hậu điều kiện}{Người dùng cấu hình hệ thống thành công}
+    \addexception{Xử lý ngoại lệ}{
+        \item Tại bước \ref{page_quantity} nếu người dùng nhập số lượng quá lớn thì hệ thống thông báo "Lỗi" và quay về bước \ref{page_quantity}
+        \item Tại bước \ref{choose_file} nếu người dùng chọn file mà máy in không hỗ trợ thì hệ thống thông báo "Lỗi" và quay về bước \ref{choose_file}
+    }
+\end{usecase}
+
+%% Xem báo cáo
+\begin{usecase}{Xem báo cáo}
+    \addrow{Use-case ID}{SO.03}
+    \addrow{Tổng quan}{Cho phép người dùng xem được báo cáo hàng tháng và hàng năm}
+    \addrow{Actor}{SPSO}
+    \addcondition{Tiền điều kiện}{
+        \item Hệ thống SSPS đang hoạt động
+        \item Người dùng đã đăng nhập
+        \item Tài khoản đã được phân quyền
+    }
+    \addrow{Điều kiện kích hoạt}{Người dùng ấn nút "Xem báo cáo" ở trang chủ}
+    \addmulrow{Các bước}{
+        \item Người dùng chọn "Xem báo cáo" ở Trang chủ
+        \item Hiển thị bảng lựa chọn "Hàng tháng" / "Hàng năm"
+        \item Nếu người dùng chọn "Hàng tháng" đi tới bước \ref{month} . Nếu người dùng chon "hàng năm" đi tới bước \ref{years}
+        \item \label{month} Nếu người dụng chọn "Hàng tháng"
+            \begin{enumerate}
+                \item \label{Opt_1} Hiển thị bảng lựa chọn
+                \item  Người dùng chọn tháng cần xem báo cáo
+                \item Người dùng bấm OK
+                \item Hiển thị báo cáo tháng mà người dùng chọn
+                \item Người dùng bấm OK
+                \item Hệ thống quay về bước \ref{Opt_1}
+                \item Use-case kết thúc
+            \end{enumerate}
+        \item \label{years} Nếu người dụng chọn "Hàng năm"
+            \begin{enumerate}
+                \item \label{Opt_2} Hiển thị bảng lựa chọn
+                \item \label{years_opt} Người dùng chọn năm cần xem báo cáo
+                \item Người dùng bấm OK
+                \item Hiển thị báo cáo năm mà người dùng chọn
+                \item Người dùng bấm OK
+                \item Hệ thống quay về bước \ref{Opt_2}
+                \item Use-case kết thúc
+            \end{enumerate}
+        }
+    \addrow{Hậu điều kiện}{Người dùng xem được báo cáo hàng tháng hoặc hàng năm}
+    \addrow{Xử lý ngoại lệ}{ Tại bước \ref{years_opt} nếu người dùng chọn năm chưa có đủ 12 tháng sẽ hiển thị thông báo "Không tìm thấy báo cáo" và quay về bước \ref{Opt_2}}
+\end{usecase}

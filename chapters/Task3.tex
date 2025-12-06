@@ -1,0 +1,63 @@
+\section{Kiến trúc hệ thống}
+\subsection{Kiến trúc phân tầng}
+~\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task3/Layered Architecture-Edit.drawio.png}
+    \caption{Mô tả cho kiến trúc phân tầng của hệ thống}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task3/Deployment Diagram-Edit.drawio.png}
+    \caption{Deployment diagram}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Chiến lược xây dựng giao diện người dùng}:
+Chiến lược giao diện người dùng là tập trung vào sự đơn giản dễ sử dụng và trải nghiệm người dùng. Các tiêu chí cụ thể sẽ được áp dụng là: 
+\begin{itemize}
+    \item Framework và thư viện Front-end: Công nghệ phát triển giao diện người dùng là ReactJS. ReactJS cho phép tạo ra giao diện linh hoạt và hiệu quả.
+    \item Thiết kế Responsive: Đảm bảo phục vụ mọi thiết bị mà sinh viên và cán bộ công nhân viên nhà trường hiện có. Giao diện sẽ tương thích với nhiều thiết bị, từ máy tính, điện thoại di động đến máy tính bảng, để phục vụ đầy đủ nhu cầu của sinh viên và nhân viên nhà trường. Các thành phần giao diện sẽ được thiết kế linh hoạt, thích ứng tốt trên các kích cỡ màn hình khác nhau.
+    \item Tính năng thân thiện với người dùng: Hệ thống sẽ được tối ưu các yếu tố giao diện như nút bấm, biểu mẫu và menu trực quan, giúp người dùng dễ dàng làm quen ngay cả khi sử dụng lần đầu. Sử dụng ReactJS trong việc thiết kế giao diện kết hợp với sự linh hoạt và tập trung vào trải nghiệm, kỳ vọng sẽ mang đến một giao diện hấp dẫn và phù hợp với hệ thống HCMUT\_SSPS.
+\end{itemize}
+
+\textbf{Phương pháp lưu trữ dữ liệu}:
+
+Các dữ liệu của ứng dụng sẽ được lưu trữ ở database, tại đây và các thao tác thêm, truy xuất, cập nhật, xóa sẽ được thực hiện thường xuyên để thao tác với dữ liệu thông qua hệ quản trị cơ sở dữ liệu. Trong hệ thống này sẽ lưu trữ dữ liệu bằng cơ sở dữ liệu quan hệ và sử dụng hệ quản trị cơ sở dữ liệu MySQL, nghĩa là dữ liệu của ứng dụng sẽ được lưu trữ dưới dạng các bảng và các mối quan hệ giữa chúng. Dữ liệu file in sẽ được lưu trữ tại bộ nhớ server và database lưu đường dẫn tới file.
+
+\textbf{Quản lí API}:
+
+API (Application Programming Interface - Giao diện lập trình ứng dụng) là  cơ chế cho phép 2 thành phần phần mềm giao tiếp với nhau bằng một tập hợp các định nghĩa và giao thức. API cho phép hai thành phần riêng biệt của ứng dụng (trong hệ thống này là front-end Reactjs và back-end Nestjs) có thể giao tiếp mà không cần phải biết cách hoạt động của nhau. Từ đó có thể trao đổi dữ liệu giữa các ứng dụng. Các API này sẽ được hiện thực bằng REST API, một tiêu chuẩn API có khả năng tương thích tốt, dễ mở rộng.
+Hệ thống in ấn tự động HCMUT\_SSPS sẽ cần sử dụng API của hệ thống bên ngoài bao gồm: 
+\begin{itemize}
+    \item API bảo mật và xác thực: Đảm bảo an toàn cho các giao tiếp và hoạt động in ấn bằng cách cung cấp các phương thức xác thực thông qua HCMUT-SSO.
+    \item API thanh toán: Cung cấp khả năng thanh toán (mua giấy in) thông qua BKPay. 
+
+\end{itemize}
+
+Trong bài tập lớn này, các hệ thống này sẽ được hiện thực lại theo cách mô phỏng hệ thống thực.
+
+Để đáp ứng các tính năng của hệ thống HCMUT-SSPS, sẽ có các API nội bộ:
+\begin{itemize}
+    \item Các API Quản lý In: Các API này cho phép sinh viên tải tài liệu lên để in và thiết lập các thuộc tính in.
+    \item Các API Quản lý Lịch sử in: Các API này dùng để xem lịch sử in của tất cả sinh viên hoặc một sinh viên cụ thể (chức năng cho nhân viên quản lý),…
+    \item Các API Quản lý Số dư Giấy in: Các API này cung cấp khả năng xem lịch sử các giao dịch mua trang in của sinh viên, cho phép sinh viên mua thêm số trang in bằng cách truy cập vào hệ thống thanh toán BKPay,…
+    \item Các API cho Quản lý Máy in và Cấu hình Hệ thống: Các API này cung cấp khả năng chọn máy in cụ thể cho quá trình in ấn, quản lý thêm, vô hiệu hóa hoặc cập nhật thông tin máy in, cấu hình hệ thống, như cài đặt số trang in mặc định hoặc định dạng tài liệu được hỗ trợ,...
+\end{itemize}
+\subsection{Component diagram}
+~\\
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task3/Component_Dia.drawio.png}
+    \caption{Component diagram cho back-end}
+    \label{fig:enter-label}
+\end{figure}
+
+\textbf{Student Controller}: Tập trung vào các chức năng dành cho sinh viên bao gồm “Print Document”, “View Printing History”, ‘’Buy Pages”, “View Buy Pages History”. Mỗi chức năng tương ứng với một dịch vụ cụ thể mà sinh viên có thể tương tác. Các tính năng "Prints document”, “File management”, “Manage paper balance”, "Choose printer" chịu trách nhiệm xử lý các yêu cầu của sinh viên được gửi từ front-end đồng thời kết nối với component service tương ứng để thực hiện các hành động đó.
+
+\textbf{Services}: Đóng vai trò là lớp trung gian cung cấp các dịch vụ cần thiết để đáp ứng các yêu cầu từ Student controller. Gồm các component “Print Document”, “File management”, “Paper management”,”Printer”,”Configuration”. Services cung cấp các hàm có thể được gọi trực tiếp từ Student Controller sau khi đã xử lý yêu cầu từ front-end. Mỗi service có thể truy cập vào các bảng tương ứng với dữ liệu mà nó quản lý trên hệ cơ sở dữ liệu.
+\textbf{Model}: Chịu trách nhiệm làm vật chứa dữ liệu trung gian giữa cơ sở dữ liệu và các service. Các component này liên kết với hệ cơ sở dữ liệu và mỗi component quản lý một dữ liệu cụ thể. “PrintHistory” quản lý lưu trữ các bản ghi liên quan đến in ấn. "File" quản lý thông tin các file được tải lên để in. “Order” quản lý các bản ghi liên quan đến mua giấy in. “Printer” quản lý máy in bên trong hệ thống. ”Configuration” quản lý các cấu hình hệ thống được thiết lập như giá trang, số giấy còn lại,...
+
+\textbf{Microservices BKPay}: BKPay Controller quản lý các tương tác từ service của Student, hỗ trợ các thao tác thanh toán thông qua REST API. BKPay Service gồm 3 component “Create Transaction”, “Get Transaction”, "Cancel Transaction" có chức năng tạo giao dịch, truy xuất giao dịch, hủy giao dịch tương tác với một hệ cơ sở dữ liệu riêng. BKPay Database lưu trữ tất cả các bản ghi giao dịch cho phép truy xuất và xác thực thông tin thanh toán. 

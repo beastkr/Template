@@ -1,0 +1,204 @@
+\section{Mô tả chi tiết hệ thống}
+\subsection{Các công nghệ sử dụng} ~\
+
+Hệ thống Student Smart Printing Service (HCMUT\_SPSS) được xây dựng với mục tiêu cung cấp một dịch vụ in ấn thông minh và tiện lợi cho sinh viên tại Đại học Bách Khoa TP.HCM. Để đảm bảo tính hiệu quả, dễ dàng mở rộng và bảo trì, hệ thống sử dụng các công nghệ hiện đại và phổ biến. Cụ thể, các công nghệ chính được nhóm sử dụng để thiết kế hệ thống bao gồm:
+\begin{itemize}
+    \item \textbf{Front-end:} nhóm chọn sử dụng ReactJS vì khả năng tạo ra các giao diện động, dễ dàng quản lý trạng thái và tương tác mượt mà với người dùng. Các thành phần giao diện (components) trong React giúp hệ thống có thể tái sử dụng mã nguồn, giảm thiểu thời gian phát triển và bảo trì. ReactJS cũng hỗ trợ tính năng Virtual DOM, giúp nâng cao hiệu suất khi thay đổi giao diện mà không cần phải làm lại toàn bộ trang web.
+    \item \textbf{Back-end:} NestJS là một framework Node.js được xây dựng trên nền tảng TypeScript, giúp phát triển các ứng dụng web và dịch vụ API một cách nhanh chóng và dễ dàng. NestJS hỗ trợ mô hình phát triển dựa trên các module, controller và service, giúp tổ chức mã nguồn một cách rõ ràng và dễ duy trì. Từ đó nhóm chọn NestJS để xây dựng phần back-end, xử lý các yêu cầu từ phía người dùng, bao gồm việc quản lý các tác vụ liên quan đến dịch vụ in ấn như tạo tài khoản, theo dõi trạng thái in ấn, và lưu trữ thông tin in ấn. 
+    \item \textbf{Database:} Microsoft SQL Server là một hệ quản trị cơ sở dữ liệu quan hệ (RDBMS) mạnh mẽ được sử dụng để lưu trữ tất cả dữ liệu trong hệ thống HCMUT\_SPSS. SQL Server giúp quản lý và tổ chức các dữ liệu liên quan đến người dùng, tài khoản, và thông tin về các công việc in ấn. Các tính năng của SQL Server giúp đảm bảo tính ổn định và hiệu suất cao của hệ thống trong việc xử lý và truy xuất dữ liệu.
+\end{itemize}
+
+\subsection{Mô tả hệ thống và các API liên quan}
+\subsubsection{Đăng nhập}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\linewidth]{graphics/Task5/login.png}
+    \caption{Đăng nhập}
+    \label{fig:enter-label}
+\end{figure}
+
+Để vào được hệ thống HCMUT\_SSPS, người dùng được yêu cầu đăng nhập trên trang đăng nhập của hệ thống HCMUT\_SSO. Giả sử trong hệ thống HCMUT\_SSO có lưu thông tin tài khoản, bao gồm username và password:
+\begin{itemize}
+    \item Username: alice@hcmut.edu.vn
+    \item Password: password1
+\end{itemize}
+
+Nếu ta điền các thông tin trên trang đăng nhập và bấm nút \textit{Login}, hệ thống HCMUT\_SSO sẽ gọi API \textit{POST auth/Login} để kiểm tra tài khoản này có được lưu trong cơ sở dữ liệu hay không. Nếu có, người dùng được đưa đến giao diện Dashboard của hệ thống HCMUT\_SSPS. Ngược lại, thông báo \textit{"Invalid login"} sẽ được hiện ngay dưới trường input \textbf{Password} và yêu cầu người dùng nhập lại đúng thông tin.
+
+\subsubsection{In tài liệu}
+\noindent\textbf{* Chọn máy in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/print-page.png}
+    \caption{In tài liệu}
+    \label{fig:enter-label}
+\end{figure}
+Khi Người dùng bấm nút In trên thanh điều hướng, giao diện \textit{In tài liệu} sẽ hiện ra. Lúc này người dùng sẽ phải điền đầy đủ thông tin trên tất cả các trường trong phần \textit{Chọn máy in}, bao gồm:
+\begin{itemize}
+    \item \textbf{Cơ sở:} chọn Cơ sở của Trường Đại học Bách Khoa, ở đây hệ thống sẽ gọi API \textit{GET /location/FindAllCampus} để gọi danh sách tất cả các cơ sở của Trường Đại học Bách Khoa.
+    \item \textbf{Tòa:} sau khi chọn Cơ sở, người dùng được yêu cầu chọn Tòa của Cơ sở đó. Lúc này hệ thống sẽ gọi API \textit{GET /location/FindBuildingByCampus} để gọi danh sách tất cả các tòa của Cơ sở mà người dùng đã chọn.
+    \item \textbf{Phòng:} sau khi chọn Tòa, người dùng được yêu cầu chọn Phòng in (phòng có dịch vụ in) của Tòa đó. Lúc này hệ thống sẽ gọi API \textit{GET /location/FindRoomByBuilding} để gọi danh sách tất cả các Phòng in của Tòa mà người dùng đã chọn.
+    \item \textbf{Máy in:} sau khi chọn Phòng in, người dùng được yêu cầu chọn Máy in trong Phòng đó để in tài liệu. Lúc này hệ thống sẽ gọi API \textit{GET /printer/FindByLocation} với query parameter locationID là ID của Phòng in để gọi danh sách tất cả các Máy in có trong Phòng in mà người dùng đã chọn.
+\end{itemize}
+
+\noindent\textbf{* Tải file}
+
+Trong quá trình tải giao diện \textit{In tài liệu}, hệ thống sẽ gọi API \textit{GET /file/FindAllByUploaderID} với query parameter uploaderID là ID của người dùng (được lưu trong cơ sở dữ liệu) để lấy danh sách tất cả các file mà người dùng đã tải lên hệ thống (hiển thị dưới dạng bảng phía dưới nút \textit{Upload file} trên giao diện). 
+
+Sau khi người dùng điền đầy đủ thông tin trên tất cả các trường trong phần \textit{Chọn máy in}, lúc này người dùng được chọn file để in. Nếu người dùng tìm thấy file cần in trên giao diện, bấm vào nút \textit{Chọn in} tương ứng với file đó. Nếu không, người dùng cần phải tải file từ thiết bị lên hệ thống. 
+
+Để tải file từ thiết bị, người dùng bấm vào nút \textit{Upload file} trên giao diện. Lúc này, hệ thống sẽ gọi API \textit{POST /file/Upload} để lưu thông tin file vừa mới tải lên vào hệ thống. Sau khi tải file, thông tin của file mới sẽ được hiện trên giao diện. 
+
+Ngoài ra, người dùng có thể xóa file trên giao diện nếu không còn nhu cầu in file đó, bằng cách bấm vào icon \textit{Xóa} tương ứng với file đó. Lúc này, hệ thống sẽ gọi API \textit{GET /file/Delete} để xóa thông tin của file trên hệ thống. Sau khi xóa file, thông tin của file vừa sẽ không còn hiện trên giao diện.
+
+\subsubsection{Tùy chọn In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/print-option-1.png}
+    \caption{Tùy chọn In tài liệu}
+    \label{fig:enter-label}
+\end{figure}
+Sau khi người dùng bấm nút Chọn in ở giao diện In, người dùng được đưa đến giao diện \textit{Tùy chọn in} để người dùng có thể tùy chỉnh các thông số cho bản in. Trong quá trình tải giao diện \textit{Tùy chọn in}, hệ thống sẽ gọi API \textit{GET /printer/FindByID} với query paramter printerID là ID của máy in mà người dùng đã chọn để in tài liệu để lấy thông tin chi tiết của máy in đó (Cơ sở, Phòng, Tòa, Máy in). 
+
+Trong giao diện này, người dùng có thể tùy chỉnh Khổ giấy (hệ thống sẽ gọi API \textit{GET /printer/FindSupportedPaperSizes} để lấy danh sách các khổ giấy mà máy in hỗ trợ), Số bản in, Khoảng in (có thể chọn in Tất cả Trang hoặc in theo các Khoảng trang khác nhau trong file), Số mặt in (1 hoặc 2 mặt), Chiều in (Dọc/Ngang). Sau khi xác nhận đầy đủ các thông tin cần thiết để in tài liệu, người dùng bấm nút \textit{Gửi yêu cầu in}. Lúc này hệ thống sẽ gọi API \textit{POST /print-history/create} để lưu thông tin in của file vào cơ sở dữ liệu. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/print-option-2.png}
+    \caption{Xác nhận đã gửi yêu cầu in}
+    \label{fig:enter-label}
+\end{figure}
+
+Sau khi gửi yêu cầu in, lúc này trên giao diện sẽ hiện thông báo \textit{}, và sau đó trên giao diện sẽ chuyển hướng đến giao diện \textit{Nhật ký in}. Lúc này người dùng có thể thấy được file đang có trạng thái in là \textit{Đang chờ}.
+
+\subsubsection{Xem Nhật ký In}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/print-history.png}
+    \caption{Nhật ký In}
+    \label{fig:enter-label}
+\end{figure}
+Khi Người dùng bấm nút \textit{Nhật ký in} trên thanh điều hướng, giao diện thể hiện \textit{Nhật ký In} sẽ hiện ra.  Trong quá trình tải giao diện \textit{Tùy chọn in}, hệ thống sẽ gọi API \textit{GET /print-history/FindByStudentID} với query paramter studentID là ID của người dùng (sinh viên) để lấy danh sách các file đã/đang được in. Lúc này người dùng có thể xem thông tin về ngày giờ và trạng thái của file đã/đang được in trên hệ thống. Với các file có trạng thái in là \textit{Đang chờ}, người dùng có thể hủy in file đó, bằng cách bấm vào nút \textit{Hủy} tương ứng trên file đó. Trong quá trình hủy in, hệ thống sẽ gọi API \textit{GET /print-history/cancel} để thay đổi trạng thái in của file đó là \textit{Đã hủy}. 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/detail.png}
+    \caption{Thông tin chi tiết của một lần in}
+    \label{fig:enter-label}
+\end{figure}
+Để xem chi tiết thông tin mà người dùng đã cung cấp khi gửi yêu cầu in, người dùng bấm vào Chi tiết của lần in tương ứng. Lúc này hệ thống sẽ chuyển hướng đến giao diện \textit{Chi tiết nhật ký in}, song song đó hệ thống sẽ gọi API \textit{GET /print-history/FindByID} để lấy các thông tin của lần in đó, bao gồm thông tin mà người dùng đã cung cấp khi gửi yêu cầu in, ngày giờ tạo, ngày giờ in và trạng thái in.
+
+\subsubsection{Quản lý số dư và Mua thêm giấy}
+\noindent\textbf{* Quản lí số dư giấy in}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/quản lí số dư.png}
+    \caption{Giao diện Quản lí số dư}
+    \label{fig:enter-label}
+\end{figure}
+Khi Người dùng bấm nút \textit{Quản lí số dư} trên thanh điều hướng, một giao diện thể hiện \textit{Số dư giấy in} và \textit{Giỏ hàng} sẽ hiện ra. Bảng \textit{Số dư giấy in} có được sau khi hệ thống gọi API \textit{GET /student/GetBalance} để lấy danh sách các loại giấy mà sinh viên (người dùng) đó đang có; còn bảng \textit{Giỏ hàng} có được sau khi hệ thống gọi API \textit{GET /order/GetCurrent}
+để lấy giỏ hàng chứa các loại giấy mà sinh viên đặt mua (nhưng chưa thanh toán). 
+
+Sinh viên có thể mua thêm giấy (bao gồm loại giấy và số tờ mua) bằng cách bấm vào nút \textit{Mua thêm}, sau đó tùy chỉnh số lượng giấy muốn mua ở khung bên phải. 
+
+Sau khi xác nhận loại giấy muốn mua và số tờ, Sinh viên bấm nút \textit{Thêm vào giỏ}. Hệ thống sẽ gọi API \textit{POST /order/AddPaper} để lưu thông tin vào cơ sở dữ liệu. Lúc này trên bảng \textit{Giỏ hàng} sẽ hiện thông tin về loại giấy, số tờ, và tổng giá tiền khi thanh toán. Nếu Sinh viên không muốn mua loại giấy đó nữa, bấm vào nút ở cột \textit{Hành động} (Hệ thống sẽ gọi API \textit{GET /order/RemovePaper} để xóa thông tin khỏi cơ sở dữ liệu) \\
+
+\noindent\textbf{* Thanh toán qua BKPay}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{graphics/Task5/bkpay.png}
+    \caption{Giao diện BKPay}
+    \label{fig:enter-label}
+\end{figure}
+Khi Người dùng bấm vào nút \textit{Thanh toán} trên giao diện \textit{Quản lí số dư}, hệ thống sẽ chuyển hướng đến giao diện BKPay. Tại giao diện này sinh viên có thể thanh toán bằng cách chọn vào các đơn hàng chưa thanh toán (bấm vào ô checkbox trên cột \textit{Action}) và bấm nút \textit{Thanh toán}.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{graphics/Task5/confirm.png}
+    \caption{Giao diện Xác nhận Thanh toán}
+    \label{fig:enter-label}
+\end{figure}
+Lúc này hệ thống sẽ hiện ra thông báo yêu cầu xác nhận thanh toán đơn hàng. Lúc này sinh viên bấm OK => Hệ thống sẽ gọi API \textit{GET /transaction/Pay} để lưu trạng thái đơn hàng là đã thanh toán. Sinh viên có thể kiểm tra bằng cách quay lại giao diện HCMUT\_SSPS và bấm vào nút \textit{Lịch sử mua} \\
+
+\noindent\textbf{* Lịch sử mua} 
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/order-history.png}
+    \caption{Lịch sử mua}
+    \label{fig:enter-label}
+\end{figure}
+Khi Người dùng bấm vào nút \textit{Lịch sử mua} trên giao diện \textit{Quản lí số dư}, lúc này trên màn hình sẽ hiện ra giao diện thể hiện danh sách các đơn hàng của Sinh viên. Hệ thống sẽ gọi API \textit{GET /order/GetAllByStudentID} để lấy thông tin về tất cả các đơn hàng mà sinh viên đó đã mua. Để xem Chi tiết một đơn hàng, sinh viên bấm vào nút \textit{Chi tiết} tương ứng với mỗi đơn hàng (hệ thống sẽ gọi API \textit{GET /order/GetByID} để lấy thông tin chi tiết của đơn hàng đó). Lúc này bên phải bên phải màn hình sẽ hiện ra thông tin chi tiết của đơn hàng đó.
+
+\subsubsection{SPSO - Đăng nhập}
+
+Tương tự giao diện sinh viên, người dùng được cấp quyền SPSO có thể đăng nhập vào hệ thống và được hiển thị giao diện riêng. 
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_login.png}
+    \caption{Ví dụ về tài khoản đăng nhập cho SPSO}
+    \label{fig:enter-label}
+\end{figure}
+
+\subsubsection{SPSO - Quản lý máy in}
+
+\noindent\textbf{*Danh sách máy in}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_printerCRUD.jpeg}
+    \caption{Giao diện quản lý máy in cho SPSO}
+    \label{fig:enter-label}
+\end{figure}
+
+Ở giao diện này, hệ thống gọi đến API \textit{GET /printer/GetAll} để lấy danh sách tất cả máy in và hiển thị ở dạng bảng. Mỗi dòng trên bảng cũng sẽ có các nút \textit{Xóa} và \textit{Chỉnh sửa} để thực hiện các tính năng tương ứng. Trên cùng của giao diện có các mục dropdown để điền thông tin về vị trí và tên máy in để tiến hành thêm.
+
+\noindent\textbf{*Thêm máy in}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_PrinterADd.jpeg}
+    \caption{Tiến hành thêm máy in}
+    \label{fig:enter-label}
+\end{figure}
+
+Người dùng có thể chọn các giá trị về vị trí máy in được cung cấp sẵn từ các dropdown, hoặc điền trực tiếp một thông tin mới vào các vùng này. Các lời gọi API để hiển thị thông tin cơ sở, tòa, phòng tương tự như ở giao diện \textit{In tài liệu} của sinh viên.
+
+Khi điền xong, người dùng nhấn nút \textit{Thêm}, hệ thống gọi API \textit{POST printer/Add} và truyền vào các thông số nhận được để tạo máy in mới. Trong trường hợp vị trí máy in là một vị trí mới, backend sẽ tiến hành gọi tiếp API \textit{POST /location/Create} để thêm vị trí vào database. Máy in sau khi được thêm, mặc định sẽ không có thông tin về các loại giấy hỗ trợ và trạng thái được gán là \textit{Disabled}.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_printeraddannounce.png}
+    \caption{Thông báo thêm máy in thành công}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_printeraddafter.png}
+    \caption{Danh sách máy in sau khi thêm}
+    \label{fig:enter-label}
+\end{figure}
+
+\noindent\textbf{*Chỉnh sửa máy in}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_printer_status.png}
+    \caption{Giao diện chỉnh sửa máy in}
+    \label{fig:enter-label}
+\end{figure}
+
+Khi ấn nút \textit{Chỉnh sửa} ở một dòng trên bảng, người dùng sẽ được đưa đến giao diện \textit{Chỉnh sửa máy in}. Hệ thống sẽ gọi đến API \textit{GET /printer/FindByID?printerID=} với parameter printerID là ID của máy in được chọn, sau đó hiển thị các thông tin về vị trí máy in được cung cấp lúc thêm máy, và các trường checkbox về các loại giấy hỗ trợ, trạng thái máy in. Để lấy thông tin về các loại giấy mà máy in hỗ trợ, hệ thống gọi đến API \textit{GET /FindSupportedPaperSizesSPSO?printerID=}. Để bật máy in, đánh tick vào ô \textit{Trạng thái}. Sau khi hoàn tất chỉnh sửa máy in, người dùng nhấn nút save, hệ thống gọi API \textit{POST /printer/Update?printerID=} và truyền vào các thông tin mới của máy in.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_printer_status_save.png}
+    \caption{Thông báo chỉnh sửa máy in thành công}
+    \label{fig:enter-label}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{graphics/Task5/spso_after_edit.png}
+    \caption{Danh sách và trạng thái máy in sau khi chỉnh sửa}
+    \label{fig:enter-label}
+\end{figure}
+
